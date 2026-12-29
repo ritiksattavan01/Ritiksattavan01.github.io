@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f6f7" />
+    <title>Fraction Calculator</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+          <h1>Fraction Calculator</h1>
+        </div>
+        <button class="reset-button" id="resetButton" type="button" aria-label="Clear calculator">AC</button>
+      </header>
+
+      <section class="calculator" aria-label="Fraction calculator">
+        <div class="display">
+          <div class="expression" aria-label="Enter two fractions">
+            <div class="fraction-inputs" aria-label="First fraction">
+              <input id="num1" type="text" inputmode="none" value="1" aria-label="First numerator" />
+              <span class="fraction-divider" aria-hidden="true"></span>
+              <input id="den1" type="text" inputmode="none" value="2" aria-label="First denominator" />
+            </div>
+            <button class="operation active" data-operation="+" type="button" aria-label="Add">+</button>
+            <div class="fraction-inputs" aria-label="Second fraction">
+              <input id="num2" type="text" inputmode="none" value="1" aria-label="Second numerator" />
+              <span class="fraction-divider" aria-hidden="true"></span>
+              <input id="den2" type="text" inputmode="none" value="3" aria-label="Second denominator" />
+            </div>
+            <span class="equals" aria-hidden="true">=</span>
+            <div class="result-fraction" id="resultFraction" aria-label="Result">
+              <span id="resultNum">5</span>
+              <span class="result-divider" aria-hidden="true"></span>
+              <span id="resultDen">6</span>
+            </div>
+          </div>
+          <div class="result-details">
+            <span>Decimal <strong id="decimalResult">0.833333</strong></span>
+            <span>Mixed <strong id="mixedResult">5/6</strong></span>
+          </div>
+          <p class="error-message" id="errorMessage" role="status"></p>
+        </div>
+
+        <div class="keypad" aria-label="Calculator keypad">
+          <button class="key" data-key="7" type="button">7</button>
+          <button class="key" data-key="8" type="button">8</button>
+          <button class="key" data-key="9" type="button">9</button>
+          <button class="key key-operation" data-operation="/" type="button" aria-label="Divide">÷</button>
+
+          <button class="key" data-key="4" type="button">4</button>
+          <button class="key" data-key="5" type="button">5</button>
+          <button class="key" data-key="6" type="button">6</button>
+          <button class="key key-operation" data-operation="*" type="button" aria-label="Multiply">×</button>
+
+          <button class="key" data-key="1" type="button">1</button>
+          <button class="key" data-key="2" type="button">2</button>
+          <button class="key" data-key="3" type="button">3</button>
+          <button class="key key-operation" data-operation="-" type="button" aria-label="Subtract">−</button>
+
+          <button class="key key-utility" data-key="clear" type="button">C</button>
+          <button class="key" data-key="0" type="button">0</button>
+          <button class="key key-utility" data-key="backspace" type="button" aria-label="Backspace">⌫</button>
+          <button class="key key-operation" data-operation="+" type="button" aria-label="Add">+</button>
+        </div>
+        <button class="equals-button" id="calculateButton" type="button" aria-label="Calculate">=</button>
+
+        <section class="steps-panel" aria-label="Calculation steps">
+          <div class="steps-heading">
+            <span>Working</span>
+            <span class="steps-badge" id="stepsBadge">Addition</span>
+          </div>
+          <div class="steps" id="steps"></div>
+        </section>
+      </section>
+      <p class="footer-note">Tap a number field, then enter values with the keypad.</p>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
